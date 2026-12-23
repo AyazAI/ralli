@@ -116,6 +116,17 @@ public sealed class AppState
         Plan();
     }
 
+    /// <summary>Adds scraps from a photo. The made-up sample basket goes as soon as there is real cloth.</summary>
+    public void AddScraps(IEnumerable<Fabric> scraps)
+    {
+        var samples = Samples.Basket().Select(f => f.Id).ToHashSet();
+        Project.Fabrics.RemoveAll(f => samples.Contains(f.Id));
+        Project.Fabrics.AddRange(scraps);
+        // Start from a quilt these scraps can finish.
+        Project.Spec = QuiltSizer.Largest(Project.Fabrics, Project.Spec with { BlockCm = Math.Min(Project.Spec.BlockCm, 20) });
+        Plan();
+    }
+
     public void RemoveFabric(string id)
     {
         Project.Fabrics.RemoveAll(f => f.Id == id);

@@ -1,0 +1,47 @@
+<UserControl x:Class="Ralli.Views.ScanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:drawing="using:Ralli.Drawing">
+  <ScrollViewer>
+    <Grid x:Name="Layout" Padding="20" ColumnSpacing="24" RowSpacing="16" MaxWidth="1320">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition x:Name="SideColumn" Width="340" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <Border x:Name="Frame" CornerRadius="6" Background="{StaticResource InkBrush}" VerticalAlignment="Top" Tapped="OnPhotoTapped">
+        <Grid>
+          <drawing:PhotoCanvas x:Name="Photo" AutomationProperties.Name="Your photo, with the scraps outlined" />
+          <Canvas x:Name="Labels" IsHitTestVisible="False" />
+          <TextBlock x:Name="EmptyText" Style="{StaticResource StrongText}" Foreground="White" TextAlignment="Center" MaxWidth="320"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Text="Lay your scraps on a plain floor or table, not touching, with a sheet of paper beside them." />
+        </Grid>
+      </Border>
+
+      <StackPanel x:Name="Side" Grid.Column="1" Spacing="14">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Scraps from a photo" Style="{StaticResource PageTitle}" />
+          <TextBlock x:Name="Status" Style="{StaticResource BodyText}" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        <Border x:Name="PiecePanel" Style="{StaticResource Sheet}" Visibility="Collapsed">
+          <StackPanel Spacing="10">
+            <TextBlock x:Name="PieceTitle" Style="{StaticResource StrongText}" />
+            <Button x:Name="LeaveOutButton" HorizontalAlignment="Stretch" MinHeight="44" Click="OnLeaveOut" />
+            <Button x:Name="PaperButton" Content="This is the paper" HorizontalAlignment="Stretch" MinHeight="44" Click="OnPaper" />
+          </StackPanel>
+        </Border>
+        <ComboBox x:Name="PaperBox" Header="The paper in the photo is" HorizontalAlignment="Stretch" Visibility="Collapsed" SelectionChanged="OnPaperSize" />
+        <Button x:Name="AddButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" MinHeight="48" Visibility="Collapsed" Click="OnAdd" />
+        <Button x:Name="ChooseButton" Content="Take or choose a photo" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" MinHeight="48" Click="OnChoose" />
+        <Button x:Name="SampleButton" Content="Try the sample picture" HorizontalAlignment="Stretch" MinHeight="44" Click="OnSample" />
+        <Button Content="Back to my scraps" HorizontalAlignment="Stretch" MinHeight="44" Click="OnBack" />
+        <TextBlock Style="{StaticResource QuietText}" Text="Your photo stays on this device. Hold the camera straight above the cloth for the best sizes." />
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

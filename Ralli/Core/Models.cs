@@ -3,7 +3,9 @@ namespace Ralli.Core;
 public enum Print { Solid, Dots, Stripes, Checks, Stars, Leaves }
 
 /// <summary>A piece of cloth the maker already owns. Sizes are the usable rectangle, in centimetres.</summary>
-public sealed record Fabric(string Id, string Name, uint Color, uint Accent, Print Print, double Width, double Height)
+/// <remarks>Photo is a small JPEG of the real cloth, base64, showing PhotoCm of its width.</remarks>
+public sealed record Fabric(string Id, string Name, uint Color, uint Accent, Print Print, double Width, double Height,
+    string? Photo = null, double PhotoCm = 0)
 {
     public double Area => Width * Height;
 }

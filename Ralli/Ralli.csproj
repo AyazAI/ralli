@@ -1,6 +1,9 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <UnoXamlResourcesTrimming>true</UnoXamlResourcesTrimming>
+    <!-- The app brings its own typeface. -->
+    <UnoDefaultFont>None</UnoDefaultFont>
     <WasmShellWebAppBasePath>./</WasmShellWebAppBasePath>
 
     <OutputType>Exe</OutputType>

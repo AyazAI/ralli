@@ -6,9 +6,11 @@ namespace Ralli.Views;
 public sealed partial class QuiltView : UserControl
 {
     private const double NarrowWidth = 820;
-    private static readonly double[] BlockSizes = [15, 20, 24, 30, 36];
+    private static readonly double[] MetricBlocks = [10, 12, 15, 20, 24, 30, 36];
+    private static readonly double[] InchBlocks = [.. new[] { 4, 5, 6, 8, 9, 10, 12, 14 }.Select(inches => inches * 2.54)];
     private static AppState State => AppState.Current;
 
+    private double[] _blockSizes = [];
     private bool _filling;
     private string _patternShown = "";
     private bool _drawn;
@@ -32,7 +34,7 @@ public sealed partial class QuiltView : UserControl
         Grid.SetRow(Side, narrow ? 1 : 0);
         Grid.SetColumnSpan(Side, narrow ? 2 : 1);
         Grid.SetColumnSpan(CanvasFrame, narrow ? 2 : 1);
-        CanvasFrame.Height = Math.Max(260, narrow ? Math.Min(ActualWidth * 1.15, ActualHeight * 0.62) : ActualHeight - 40);
+        CanvasFrame.Height = Math.Max(260, narrow ? Math.Min(ActualWidth * 1.15, ActualHeight * (Heading.Visibility == Visibility.Visible ? 0.62 : 0.5)) : ActualHeight - 40);
     }
 
     private void Refresh()
@@ -55,7 +57,7 @@ public sealed partial class QuiltView : UserControl
             : missing > 0 ? $"You need cloth for {missing} more {(missing == 1 ? "patch" : "patches")}. Add a scrap or make the quilt smaller."
             : $"Every patch fits, from {State.Cuts.Length} of your {project.Fabrics.Count} scraps. Tap a patch to swap its cloth.";
         CutButton.IsEnabled = !State.Planning && State.Cuts.Length > 0;
-        if (State.Planning)
+        if (State.Planning && SwapPanel.Visibility == Visibility.Visible)
         {
             CloseSwap();
         }
@@ -63,15 +65,17 @@ public sealed partial class QuiltView : UserControl
         _filling = true;
         ColumnsBox.SelectedItem = spec.Columns;
         RowsBox.SelectedItem = spec.Rows;
-        if (BlockBox.Items.Count == 0 || (string?)BlockBox.Items[0] != State.Length(BlockSizes[0]))
+        double[] sizes = [.. (project.Inches ? InchBlocks : MetricBlocks).Append(spec.BlockCm).DistinctBy(State.Length).Order()];
+        if (!sizes.SequenceEqual(_blockSizes) || (string?)BlockBox.Items.FirstOrDefault() != State.Length(sizes[0]))
         {
+            _blockSizes = sizes;
             BlockBox.Items.Clear();
-            foreach (var size in BlockSizes)
+            foreach (var size in sizes)
             {
                 BlockBox.Items.Add(State.Length(size));
             }
         }
-        BlockBox.SelectedIndex = Array.IndexOf(BlockSizes, spec.BlockCm);
+        BlockBox.SelectedIndex = Array.FindIndex(_blockSizes, size => State.Length(size) == State.Length(spec.BlockCm));
         _filling = false;
 
         if (_patternShown != spec.PatternId)
@@ -141,6 +145,8 @@ public sealed partial class QuiltView : UserControl
         }).ToList();
         SwapPanel.Visibility = Visibility.Visible;
         PlanPanel.Visibility = Visibility.Collapsed;
+        Heading.Visibility = Visibility.Collapsed;
+        Arrange();
     }
 
     private void CloseSwap()
@@ -148,6 +154,8 @@ public sealed partial class QuiltView : UserControl
         Canvas.Select(-1);
         SwapPanel.Visibility = Visibility.Collapsed;
         PlanPanel.Visibility = Visibility.Visible;
+        Heading.Visibility = Visibility.Visible;
+        Arrange();
     }
 
     private void OnSwapDone(object sender, RoutedEventArgs e) => CloseSwap();
@@ -156,7 +164,7 @@ public sealed partial class QuiltView : UserControl
     {
         if (!_filling && ColumnsBox.SelectedItem is int columns && RowsBox.SelectedItem is int rows && BlockBox.SelectedIndex >= 0)
         {
-            State.SetSpec(State.Project.Spec with { Columns = columns, Rows = rows, BlockCm = BlockSizes[BlockBox.SelectedIndex] });
+            State.SetSpec(State.Project.Spec with { Columns = columns, Rows = rows, BlockCm = _blockSizes[BlockBox.SelectedIndex] });
         }
     }
 

@@ -12,10 +12,11 @@ public partial class App : Application
     /// </summary>
     public App()
     {
+        global::Uno.UI.FeatureConfiguration.Font.DefaultTextFontFamily = "ms-appx:///Assets/Fonts/Bricolage-Regular.ttf";
         this.InitializeComponent();
     }
 
-    protected Window? MainWindow { get; private set; }
+    public static Window? MainWindow { get; private set; }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {

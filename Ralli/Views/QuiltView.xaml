@@ -19,7 +19,7 @@
       </Border>
 
       <StackPanel x:Name="Side" Grid.Column="1" Spacing="14">
-        <StackPanel Spacing="2">
+        <StackPanel x:Name="Heading" Spacing="2">
           <TextBlock x:Name="SizeText" Style="{StaticResource PageTitle}" />
           <TextBlock x:Name="StatusText" Style="{StaticResource QuietText}" AutomationProperties.LiveSetting="Polite" />
         </StackPanel>

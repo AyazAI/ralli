@@ -13,6 +13,14 @@ public sealed partial class ScrapsView : UserControl
     public ScrapsView()
     {
         InitializeComponent();
+        Scan.Closed += added =>
+        {
+            ShowScan(false);
+            if (added)
+            {
+                QuiltRequested?.Invoke();
+            }
+        };
         State.Changed += Refresh;
         RegisterPropertyChangedCallback(VisibilityProperty, (_, _) => Refresh());
     }
@@ -24,7 +32,7 @@ public sealed partial class ScrapsView : UserControl
             return;
         }
         var used = State.Cuts.ToDictionary(c => c.FabricId, c => c.UsedFraction);
-        var key = string.Join('|', State.Project.Fabrics.Select(f => $"{f}{used.GetValueOrDefault(f.Id):0.00}")) + State.Project.Inches;
+        var key = string.Join('|', State.Project.Fabrics.Select(f => $"{f with { Photo = null }}{used.GetValueOrDefault(f.Id):0.00}")) + State.Project.Inches;
         if (key == _shown)
         {
             return;
@@ -76,6 +84,14 @@ public sealed partial class ScrapsView : UserControl
         {
             State.RemoveFabric(fabric.Id);
         }
+    }
+
+    private void OnPhoto(object sender, RoutedEventArgs e) => ShowScan(true);
+
+    private void ShowScan(bool open)
+    {
+        Scan.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        Basket.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void OnQuilt(object sender, RoutedEventArgs e) => QuiltRequested?.Invoke();

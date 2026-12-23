@@ -4,13 +4,6 @@ namespace Ralli.Views;
 
 public sealed partial class FabricDialog : ContentDialog
 {
-    private static readonly (uint Rgb, string Name)[] Palette =
-    [
-        (0xC4122F, "Red"), (0xF26A1B, "Orange"), (0xF0A202, "Mustard"), (0xF7DC5A, "Yellow"), (0x0B7A4B, "Green"), (0x8CBF3F, "Lime"),
-        (0x1B2A6B, "Indigo"), (0x2D5FA8, "Blue"), (0x4FB3D9, "Sky"), (0x5B2A86, "Purple"), (0xE8447A, "Pink"), (0xF3B6C6, "Rose"),
-        (0x6B3F24, "Brown"), (0xC9A27A, "Tan"), (0x1A1A1F, "Black"), (0x7C8293, "Grey"), (0xF6F3EA, "Cream"), (0xFFFFFF, "White"),
-    ];
-
     private readonly Fabric _original;
     private readonly bool _inches = AppState.Current.Project.Inches;
     private readonly bool _ready;
@@ -19,7 +12,7 @@ public sealed partial class FabricDialog : ContentDialog
     {
         InitializeComponent();
         _original = fabric;
-        Title = isNew ? "Add a scrap" : "Change this scrap";
+        Title = new TextBlock { Text = isNew ? "Add a scrap" : "Change this scrap", FontFamily = (FontFamily)Application.Current.Resources["TitleFont"] };
         if (!isNew)
         {
             SecondaryButtonText = "Remove";
@@ -36,6 +29,11 @@ public sealed partial class FabricDialog : ContentDialog
         Fill(Accents, fabric.Accent);
         PrintBox.ItemsSource = Enum.GetNames<Print>();
         PrintBox.SelectedIndex = (int)fabric.Print;
+        if (fabric.Photo is not null)
+        {
+            // The photo shows the real colours, so there is nothing to choose.
+            ColorPanel.Visibility = Visibility.Collapsed;
+        }
         _ready = true;
         ShowPreview();
     }
@@ -48,7 +46,7 @@ public sealed partial class FabricDialog : ContentDialog
             var color = Chosen(Colors, _original.Color);
             return _original with
             {
-                Name = NameBox.Text.Trim() is { Length: > 0 } name ? name : $"{Palette.Where(p => p.Rgb == color).Select(p => p.Name).FirstOrDefault("New")} scrap",
+                Name = NameBox.Text.Trim() is { Length: > 0 } name ? name : $"{Palette.Nearest(color)} scrap",
                 Color = color,
                 Accent = Chosen(Accents, _original.Accent),
                 Print = (Print)Math.Max(0, PrintBox.SelectedIndex),
@@ -62,7 +60,7 @@ public sealed partial class FabricDialog : ContentDialog
 
     private static void Fill(GridView grid, uint selected)
     {
-        var colors = Palette.ToList();
+        var colors = Palette.Colors.ToList();
         if (colors.All(c => c.Rgb != selected))
         {
             colors.Add((selected, "Current colour"));

@@ -17,12 +17,14 @@
         <NumberBox x:Name="HeightBox" Grid.Column="1" SpinButtonPlacementMode="Compact" />
       </Grid>
       <TextBlock Text="Measure the largest clean rectangle you can cut." Style="{StaticResource QuietText}" />
+      <StackPanel x:Name="ColorPanel" Spacing="14">
       <TextBlock Text="Main colour" Style="{StaticResource BodyText}" />
       <GridView x:Name="Colors" SelectionMode="Single" SelectionChanged="OnColorChanged" />
       <ComboBox x:Name="PrintBox" Header="Print" HorizontalAlignment="Stretch" SelectionChanged="OnPrintChanged" />
       <StackPanel x:Name="AccentPanel" Spacing="8">
         <TextBlock Text="Print colour" Style="{StaticResource BodyText}" />
         <GridView x:Name="Accents" SelectionMode="Single" SelectionChanged="OnColorChanged" />
+      </StackPanel>
       </StackPanel>
     </StackPanel>
   </ScrollViewer>

@@ -6,10 +6,24 @@ namespace Ralli.Drawing;
 /// <summary>Draws cloth. Prints are sized in centimetres, so a dot is the same real size in every view.</summary>
 public static class FabricPainter
 {
+    private static readonly Dictionary<string, SKImage?> Decoded = [];
+
     public static SKColor ToColor(uint rgb, byte alpha = 255) => new((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, alpha);
 
     public static void Fill(SKCanvas canvas, SKPath shape, Fabric fabric, float pixelsPerCm)
     {
+        if (Cloth(fabric) is { } cloth)
+        {
+            var bounds = shape.Bounds;
+            var zoom = (float)fabric.PhotoCm * pixelsPerCm / cloth.Width;
+            var place = SKMatrix.CreateScale(zoom, zoom).PostConcat(SKMatrix.CreateTranslation(bounds.Left, bounds.Top));
+            // Mirroring hides the joins where the sample repeats.
+            using var shader = cloth.ToShader(SKShaderTileMode.Mirror, SKShaderTileMode.Mirror, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), place);
+            using var real = new SKPaint { Shader = shader, IsAntialias = true };
+            canvas.DrawPath(shape, real);
+            return;
+        }
+
         using var ground = new SKPaint { Color = ToColor(fabric.Color), IsAntialias = true };
         canvas.DrawPath(shape, ground);
         if (fabric.Print == Print.Solid)
@@ -22,6 +36,28 @@ public static class FabricPainter
         using var ink = new SKPaint { Color = ToColor(fabric.Accent), IsAntialias = true };
         DrawPrint(canvas, shape.Bounds, fabric.Print, ink, pixelsPerCm);
         canvas.Restore();
+    }
+
+    /// <summary>The sample of real cloth, decoded once. Null when the scrap was described by hand.</summary>
+    private static SKImage? Cloth(Fabric fabric)
+    {
+        if (fabric.Photo is not { } photo || fabric.PhotoCm <= 0)
+        {
+            return null;
+        }
+        if (!Decoded.TryGetValue(photo, out var image))
+        {
+            try
+            {
+                image = SKImage.FromEncodedData(Convert.FromBase64String(photo));
+            }
+            catch (FormatException)
+            {
+                image = null; // Fall back to the drawn colours.
+            }
+            Decoded[photo] = image;
+        }
+        return image;
     }
 
     public static SKPath PatchPath(PieceShape shape, SKRect r)
