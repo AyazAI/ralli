@@ -118,4 +118,20 @@ public class UnitsTests
 
     [Test]
     public void Sizes_name_the_unit_once() => Units.Pair(96, 120, false).Should().Be("96 × 120 cm");
+
+    [Test]
+    public void Two_scraps_the_size_of_a_sheet_of_paper_make_one_block()
+    {
+        List<Fabric> fabrics = [new("a", "Red", 0xB71C2C, 0xB71C2C, Print.Solid, 29.5, 20.5), new("b", "Mustard", 0xE9A318, 0xE9A318, Print.Solid, 29.5, 20.5)];
+        var spec = QuiltSizer.Largest(fabrics, new QuiltSpec("pinwheel", 3, 4, 20, 0.75));
+        (spec.Columns, spec.Rows).Should().Be((1, 1));
+
+        var result = Planner.Solve(fabrics, spec, steps: 500);
+        result.Missing.Should().Be(0);
+        result.Cuts.Should().HaveCount(2).And.OnlyContain(c => c.Placements.Length == 2 && Math.Abs(c.Placements[0].Side - 12.6) < 0.05);
+
+        var project = new Project { Fabrics = fabrics, Spec = spec, Assignment = result.Patches };
+        Sewing.Steps(project, result.Cuts, cm => Units.Format(cm, false)).Select(s => s.Title)
+            .Should().Equal("Cut Red", "Cut Mustard", "Sew the block", "Stitch the layers");
+    }
 }
