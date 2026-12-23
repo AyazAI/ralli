@@ -1,0 +1,99 @@
+<Application x:Class="Ralli.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedTheme="Light">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <SolidColorBrush x:Key="InkBrush" Color="#15193B" />
+      <SolidColorBrush x:Key="QuietInkBrush" Color="#565C80" />
+      <SolidColorBrush x:Key="TableBrush" Color="#E9ECF5" />
+      <SolidColorBrush x:Key="SheetBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="LineBrush" Color="#CDD2E4" />
+      <SolidColorBrush x:Key="MadderBrush" Color="#C4122F" />
+      <SolidColorBrush x:Key="MustardBrush" Color="#F0A202" />
+
+      <Color x:Key="SystemAccentColor">#1B2A6B</Color>
+      <SolidColorBrush x:Key="AccentButtonBackground" Color="#C4122F" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#A90F28" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#8E0C21" />
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFF" />
+
+      <FontFamily x:Key="BodyFont">ms-appx:///Assets/Fonts/Bricolage-Regular.ttf#Bricolage Grotesque</FontFamily>
+      <FontFamily x:Key="StrongFont">ms-appx:///Assets/Fonts/Bricolage-SemiBold.ttf#Bricolage Grotesque SemiBold</FontFamily>
+      <FontFamily x:Key="TitleFont">ms-appx:///Assets/Fonts/Bricolage-ExtraBold.ttf#Bricolage Grotesque ExtraBold</FontFamily>
+      <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Assets/Fonts/Bricolage-Regular.ttf#Bricolage Grotesque</FontFamily>
+
+      <Style TargetType="TextBlock" x:Key="BodyText">
+        <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="21" />
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <Style TargetType="TextBlock" x:Key="QuietText" BasedOn="{StaticResource BodyText}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{StaticResource QuietInkBrush}" />
+      </Style>
+      <Style TargetType="TextBlock" x:Key="StrongText" BasedOn="{StaticResource BodyText}">
+        <Setter Property="FontFamily" Value="{StaticResource StrongFont}" />
+        <Setter Property="FontSize" Value="17" />
+      </Style>
+      <Style TargetType="TextBlock" x:Key="PageTitle" BasedOn="{StaticResource BodyText}">
+        <Setter Property="FontFamily" Value="{StaticResource TitleFont}" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="LineHeight" Value="34" />
+      </Style>
+      <Style TargetType="Border" x:Key="Sheet">
+        <Setter Property="Background" Value="{StaticResource SheetBrush}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="18" />
+      </Style>
+
+      <!-- Navigation: plain words, with a mustard bar under the current one. -->
+      <Style TargetType="RadioButton" x:Key="TabStyle">
+        <Setter Property="FontFamily" Value="{StaticResource StrongFont}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="MinWidth" Value="76" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualPrimaryBrush" Value="#FFFFFF" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+              <Grid Background="Transparent" MinHeight="52">
+                <VisualStateManager.VisualStateGroups>
+                  <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                      <VisualState.Setters>
+                        <Setter Target="Label.Opacity" Value="1" />
+                      </VisualState.Setters>
+                    </VisualState>
+                  </VisualStateGroup>
+                  <VisualStateGroup x:Name="CheckStates">
+                    <VisualState x:Name="Checked">
+                      <VisualState.Setters>
+                        <Setter Target="Bar.Opacity" Value="1" />
+                        <Setter Target="Label.Opacity" Value="1" />
+                      </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Unchecked" />
+                  </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <ContentPresenter x:Name="Label" Opacity="0.78" Margin="14,0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Rectangle x:Name="Bar" Height="4" Fill="{StaticResource MustardBrush}" Opacity="0" VerticalAlignment="Bottom" Margin="12,0" />
+              </Grid>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

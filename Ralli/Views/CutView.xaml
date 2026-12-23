@@ -1,0 +1,18 @@
+<UserControl x:Class="Ralli.Views.CutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer>
+    <StackPanel Padding="20" Spacing="16" MaxWidth="1160">
+      <StackPanel Spacing="2">
+        <TextBlock Text="Cut" Style="{StaticResource PageTitle}" />
+        <TextBlock x:Name="Summary" Style="{StaticResource QuietText}" />
+      </StackPanel>
+      <ItemsRepeater x:Name="List">
+        <ItemsRepeater.Layout>
+          <UniformGridLayout MinItemWidth="300" MinItemHeight="360" MinRowSpacing="16" MinColumnSpacing="16" ItemsStretch="Fill" />
+        </ItemsRepeater.Layout>
+      </ItemsRepeater>
+      <Button x:Name="SewButton" Content="Start sewing" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" MinHeight="48" Click="OnSew" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

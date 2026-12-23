@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "Ralli",
+  "display": "standalone",
+  "name": "Ralli",
+  "short_name": "Ralli",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}
