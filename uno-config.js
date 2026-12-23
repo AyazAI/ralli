@@ -1,0 +1,27 @@
+let config = {};
+config.uno_remote_managedpath = "_framework";
+config.uno_app_base = "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5";
+config.dotnet_js_filename = "dotnet.p9zs1wo2qf.js";
+config.uno_dependencies = ["./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.Runtime.Wasm", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/setImmediate", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.Wasm", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/AppManifest"];
+config.uno_runtime_options = [];
+config.enable_pwa = true;
+config.uno_pwa_precache_exclude = [];
+config.offline_files = ['./', "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Fonts/Bricolage-ExtraBold.ttf", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Fonts/Bricolage-Regular.ttf", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Fonts/Bricolage-SemiBold.ttf", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Fonts/OFL.txt", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/SampleScraps.jpg", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/SharedAssets.md", "./staticwebapp.config.json", "./web.config", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.scale-100.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.scale-125.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.scale-150.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.scale-200.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.scale-300.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Assets/Icons/icon_foreground.scale-400.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.scale-100.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.scale-125.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.scale-150.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.scale-200.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.scale-300.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/splash_screen.scale-400.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/icon-128.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/icon-16.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/icon-32.png", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/icon-512.png", "./favicon.ico", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.Fonts.Fluent/Fonts/uno-fluentui-assets.ttf", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.UI.Runtime.WebAssembly.Browser/build/Uno.WinUI.Runtime.WebAssembly.Browser.props", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.UI.Runtime.WebAssembly.Browser/build/Uno.WinUI.Runtime.WebAssembly.Browser.targets", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.UI.Runtime.WebAssembly.Browser/build/native/uno_gl_shim.c", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/require.js", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/uno-bootstrap.js", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.Runtime.Wasm.js", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/setImmediate.js", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Uno.Wasm.js", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/AppManifest.js", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/normalize.css", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/uno-bootstrap.css", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/uno.css", "./package_e5943c9f20c2846e78d67388435cb90bdb97e7b5/Fonts.css", "./service-worker.js", "./manifest.webmanifest", "./index.html", "./uno-config.js", "./_framework/dotnet.p9zs1wo2qf.js", "./."];
+config.uno_shell_mode = "Browser";
+config.uno_debugging_enabled = false;
+config.uno_enable_tracing = false;
+config.uno_load_all_satellite_resources = false;
+config.uno_vfs_framework_assembly_load = false;
+config.uno_vfs_framework_assembly_load_cleanup = false;
+config.emcc_exported_runtime_methods = ['WebGPU','GL','IDBFS']
+config.environmentVariables = config.environmentVariables || {};
+config.environmentVariables["UNO_BOOTSTRAP_MONO_RUNTIME_MODE"] = "Interpreter";
+config.environmentVariables["UNO_BOOTSTRAP_MONO_PROFILED_AOT"] = "False";
+config.environmentVariables["UNO_BOOTSTRAP_LINKER_ENABLED"] = "False";
+config.environmentVariables["UNO_BOOTSTRAP_DEBUGGER_ENABLED"] = "False";
+config.environmentVariables["UNO_BOOTSTRAP_FETCH_RETRIES"] = "1";
+config.environmentVariables["UNO_BOOTSTRAP_MONO_RUNTIME_CONFIGURATION"] = "Release";
+config.environmentVariables["UNO_BOOTSTRAP_MONO_RUNTIME_FEATURES"] = "";
+config.environmentVariables["UNO_BOOTSTRAP_APP_BASE"] = "package_e5943c9f20c2846e78d67388435cb90bdb97e7b5";
+config.environmentVariables["UNO_BOOTSTRAP_WEBAPP_BASE_PATH"] = "./";
+export { config };
